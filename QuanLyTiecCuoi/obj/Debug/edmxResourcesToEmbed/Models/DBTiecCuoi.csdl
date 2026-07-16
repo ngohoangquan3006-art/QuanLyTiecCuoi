@@ -1,0 +1,101 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QuanLytiecCuoiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="DatTiec">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="NgayLap" Type="DateTime" Precision="3" />
+    <Property Name="NgayThucHien" Type="DateTime" Precision="3" />
+    <Property Name="TenNV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TenKhach" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="SĐT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TongSL" Type="Int32" />
+    <Property Name="TongTien" Type="Double" />
+    <Property Name="DatCoc" Type="Double" />
+    <Property Name="ConLai" Type="Double" />
+    <Property Name="GhiChu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Loai" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <NavigationProperty Name="Loai1" Relationship="Self.FK__DatTiec__Loai__286302EC" FromRole="DatTiec" ToRole="Loai" />
+    <NavigationProperty Name="ThanhToans" Relationship="Self.FK__ThanhToan__IDDat__2E1BDC42" FromRole="DatTiec" ToRole="ThanhToan" />
+  </EntityType>
+  <EntityType Name="Loai">
+    <Key>
+      <PropertyRef Name="MaLoai" />
+    </Key>
+    <Property Name="MaLoai" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="TenLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="DatTiecs" Relationship="Self.FK__DatTiec__Loai__286302EC" FromRole="Loai" ToRole="DatTiec" />
+  </EntityType>
+  <EntityType Name="Menu_DV">
+    <Key>
+      <PropertyRef Name="MaMenu_DV" />
+    </Key>
+    <Property Name="MaMenu_DV" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="TenMenu_DV" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="HinhAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+    <Property Name="DonGia" Type="Double" />
+    <Property Name="GiamGia" Type="Double" />
+  </EntityType>
+  <EntityType Name="ThanhToan">
+    <Key>
+      <PropertyRef Name="IDThanhToan" />
+    </Key>
+    <Property Name="IDThanhToan" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+    <Property Name="NgayTT" Type="DateTime" Precision="3" />
+    <Property Name="IDDatTiec" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="NgayThucHien" Type="DateTime" Precision="3" />
+    <Property Name="TenNV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TenKhach" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="SĐT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+    <Property Name="TongSL" Type="Int32" />
+    <Property Name="TongTien" Type="Double" />
+    <Property Name="DaDatCoc" Type="Double" />
+    <Property Name="ConLai" Type="Double" />
+    <Property Name="GhiChu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Tienphainopthem" Type="Double" />
+    <Property Name="Tiengiamgia" Type="Double" />
+    <Property Name="Tongtienkhachtra" Type="Double" />
+    <NavigationProperty Name="DatTiec" Relationship="Self.FK__ThanhToan__IDDat__2E1BDC42" FromRole="ThanhToan" ToRole="DatTiec" />
+  </EntityType>
+  <Association Name="FK__DatTiec__Loai__286302EC">
+    <End Role="Loai" Type="Self.Loai" Multiplicity="0..1" />
+    <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Loai">
+        <PropertyRef Name="MaLoai" />
+      </Principal>
+      <Dependent Role="DatTiec">
+        <PropertyRef Name="Loai" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ThanhToan__IDDat__2E1BDC42">
+    <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="0..1" />
+    <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DatTiec">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ThanhToan">
+        <PropertyRef Name="IDDatTiec" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QuanLytiecCuoiEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="DatTiecs" EntityType="Self.DatTiec" />
+    <EntitySet Name="Loais" EntityType="Self.Loai" />
+    <EntitySet Name="Menu_DV" EntityType="Self.Menu_DV" />
+    <EntitySet Name="ThanhToans" EntityType="Self.ThanhToan" />
+    <AssociationSet Name="FK__DatTiec__Loai__286302EC" Association="Self.FK__DatTiec__Loai__286302EC">
+      <End Role="Loai" EntitySet="Loais" />
+      <End Role="DatTiec" EntitySet="DatTiecs" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ThanhToan__IDDat__2E1BDC42" Association="Self.FK__ThanhToan__IDDat__2E1BDC42">
+      <End Role="DatTiec" EntitySet="DatTiecs" />
+      <End Role="ThanhToan" EntitySet="ThanhToans" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

@@ -1,0 +1,50 @@
+﻿@model IEnumerable<QuanLyTiecCuoi.Models.Menu_DV>
+
+<link href="@Url.Content("~/css_QuanLySanPham/HomeStyle.css")" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Trang chủ";
+}
+<div class="hero-banner">
+    <img src="@Url.Content("~/Content/images/banner.jfif")" alt="Banner" />
+</div>
+
+<div class="home-main">
+    <div class="category-box">
+        <h3>DANH MỤC</h3>
+        <ul>
+            <li>Váy cưới cao cấp</li>
+            <li>Váy cưới Hàn Quốc</li>
+            <li>Áo dài cưới</li>
+            <li>Vest chú rể</li>
+            <li>Phụ kiện cưới</li>
+        </ul>
+    </div>
+
+    <div class="product-section">
+        <div class="section-title">SẢN PHẨM NỔI BẬT</div>
+
+        <div class="product-grid">
+            @foreach (var item in Model)
+            {
+            <div class="product-card">
+                <img src="@Url.Content("~/Content/images/" + item.HinhAnh)"
+                     alt="@item.TenMenu_DV" />
+
+                <div class="product-name">@item.TenMenu_DV</div>
+
+                <div class="product-price">
+                    @String.Format("{0:N0} đ", item.DonGia)
+                </div>
+
+                @if (item.GiamGia != null && item.GiamGia > 0)
+                {
+                    <div class="product-sale">Giảm @item.GiamGia%</div>
+                }
+
+                @Html.ActionLink("Xem chi tiết", "ProductDetail", "Home", new { id = item.MaMenu_DV }, new { @class = "btn-main" })
+            </div>
+            }
+        </div>
+    </div>
+</div>

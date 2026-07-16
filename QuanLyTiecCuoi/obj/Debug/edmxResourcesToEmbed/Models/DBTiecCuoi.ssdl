@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="QuanLytiecCuoiModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <!--Errors Found During Generation:
+warning 6013: The table/view 'QuanLytiecCuoi.dbo.ChiTietDatTiec' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="ChiTietDatTiec">
+          <Property Name="IDDatTiec" Type="varchar" MaxLength="10" />
+          <Property Name="MaMenu_DV" Type="varchar" MaxLength="10" />
+          <Property Name="SoLuong" Type="int" />
+          <Property Name="DonGia" Type="float" />
+          <Property Name="GiamGia" Type="float" />
+        </EntityType>-->
+  <!--Errors Found During Generation:
+warning 6013: The table/view 'QuanLytiecCuoi.dbo.ChiTietThanhToan' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="ChiTietThanhToan">
+          <Property Name="IdThanhtoan" Type="varchar" MaxLength="10" />
+          <Property Name="MaMenu_DV" Type="varchar" MaxLength="10" />
+          <Property Name="Soluong" Type="int" />
+          <Property Name="Dongia" Type="float" />
+          <Property Name="Giamgia" Type="float" />
+        </EntityType>-->
+  <EntityType Name="DatTiec">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="NgayLap" Type="datetime" />
+    <Property Name="NgayThucHien" Type="datetime" />
+    <Property Name="TenNV" Type="nvarchar" MaxLength="50" />
+    <Property Name="TenKhach" Type="nvarchar" MaxLength="20" />
+    <Property Name="SĐT" Type="varchar" MaxLength="10" />
+    <Property Name="TongSL" Type="int" />
+    <Property Name="TongTien" Type="float" />
+    <Property Name="DatCoc" Type="float" />
+    <Property Name="ConLai" Type="float" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+    <Property Name="Loai" Type="varchar" MaxLength="10" />
+  </EntityType>
+  <EntityType Name="Loai">
+    <Key>
+      <PropertyRef Name="MaLoai" />
+    </Key>
+    <Property Name="MaLoai" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="TenLoai" Type="nvarchar" MaxLength="100" />
+    <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+  </EntityType>
+  <EntityType Name="Menu_DV">
+    <Key>
+      <PropertyRef Name="MaMenu_DV" />
+    </Key>
+    <Property Name="MaMenu_DV" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="TenMenu_DV" Type="nvarchar" MaxLength="100" />
+    <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+    <Property Name="HinhAnh" Type="varchar" MaxLength="255" />
+    <Property Name="DonGia" Type="float" />
+    <Property Name="GiamGia" Type="float" />
+  </EntityType>
+  <EntityType Name="ThanhToan">
+    <Key>
+      <PropertyRef Name="IDThanhToan" />
+    </Key>
+    <Property Name="IDThanhToan" Type="varchar" MaxLength="10" Nullable="false" />
+    <Property Name="NgayTT" Type="datetime" />
+    <Property Name="IDDatTiec" Type="varchar" MaxLength="10" />
+    <Property Name="NgayThucHien" Type="datetime" />
+    <Property Name="TenNV" Type="nvarchar" MaxLength="50" />
+    <Property Name="TenKhach" Type="nvarchar" MaxLength="20" />
+    <Property Name="SĐT" Type="varchar" MaxLength="10" />
+    <Property Name="TongSL" Type="int" />
+    <Property Name="TongTien" Type="float" />
+    <Property Name="DaDatCoc" Type="float" />
+    <Property Name="ConLai" Type="float" />
+    <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+    <Property Name="Tienphainopthem" Type="float" />
+    <Property Name="Tiengiamgia" Type="float" />
+    <Property Name="Tongtienkhachtra" Type="float" />
+  </EntityType>
+  <!--Errors Found During Generation:
+error 6004: The table 'QuanLytiecCuoi.dbo.ChiTietDatTiec' is referenced by a relationship, but cannot be found.
+        <Association Name="FK__ChiTietDa__GiamG__2A4B4B5E" />-->
+  <!--Errors Found During Generation:
+error 6004: The table 'QuanLytiecCuoi.dbo.ChiTietDatTiec' is referenced by a relationship, but cannot be found.
+        <Association Name="FK__ChiTietDa__MaMen__2B3F6F97" />-->
+  <!--Errors Found During Generation:
+error 6004: The table 'QuanLytiecCuoi.dbo.ChiTietThanhToan' is referenced by a relationship, but cannot be found.
+        <Association Name="FK__ChiTietTh__MaMen__300424B4" />-->
+  <Association Name="FK__DatTiec__Loai__286302EC">
+    <End Role="Loai" Type="Self.Loai" Multiplicity="0..1" />
+    <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Loai">
+        <PropertyRef Name="MaLoai" />
+      </Principal>
+      <Dependent Role="DatTiec">
+        <PropertyRef Name="Loai" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__ThanhToan__IDDat__2E1BDC42">
+    <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="0..1" />
+    <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DatTiec">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="ThanhToan">
+        <PropertyRef Name="IDDatTiec" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <EntityContainer Name="QuanLytiecCuoiModelStoreContainer">
+    <EntitySet Name="DatTiec" EntityType="Self.DatTiec" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Loai" EntityType="Self.Loai" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Menu_DV" EntityType="Self.Menu_DV" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ThanhToan" EntityType="Self.ThanhToan" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK__DatTiec__Loai__286302EC" Association="Self.FK__DatTiec__Loai__286302EC">
+      <End Role="Loai" EntitySet="Loai" />
+      <End Role="DatTiec" EntitySet="DatTiec" />
+    </AssociationSet>
+    <AssociationSet Name="FK__ThanhToan__IDDat__2E1BDC42" Association="Self.FK__ThanhToan__IDDat__2E1BDC42">
+      <End Role="DatTiec" EntitySet="DatTiec" />
+      <End Role="ThanhToan" EntitySet="ThanhToan" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

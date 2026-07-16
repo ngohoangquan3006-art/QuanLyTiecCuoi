@@ -1,0 +1,123 @@
+﻿@model IEnumerable<QuanLyTiecCuoi.Models.Menu_DV>
+
+<link href="@Url.Content("~/css_QuanLySanPham/StyleSheet1.css")" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Quản lý sản phẩm";
+}
+
+<!-- BANNER -->
+<div class="banner">
+    <img src="@Url.Content("~/Content/images/banner.jfif")"
+         alt="Banner" />
+</div>
+
+<div class="main">
+
+    <!-- SIDEBAR DANH MỤC -->
+    <div class="sidebar">
+        <h4>Danh mục sản phẩm</h4>
+
+        <ul>
+            <li>
+                <a href="@Url.Action("Index", "Menu_DV", new { filter = "duoi2" })">
+                    Dưới 2 triệu
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Index", "Menu_DV", new { filter = "duoi4" })">
+                    Dưới 4 triệu
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Index", "Menu_DV", new { filter = "4-6" })">
+                    Từ 4 đến 6 triệu
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Index", "Menu_DV", new { filter = "6-8" })">
+                    Từ 6 đến 8 triệu
+                </a>
+            </li>
+
+            <li>
+                <a href="@Url.Action("Index", "Menu_DV", new { filter = "tren8" })">
+                    Trên 8 triệu
+                </a>
+            </li>
+
+            <li style="margin-top:20px;">
+                <a href="@Url.Action("Index", "Menu_DV")"
+                   style="color:#c2185b; font-weight:bold;">
+                    Hiển thị tất cả
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- KHU VỰC SẢN PHẨM -->
+    <div class="product-area">
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+            <h2 style="color:#c2185b; margin:0;">Quản lý sản phẩm</h2>
+
+            <a class="create-btn" href="@Url.Action("Create", "Menu_DV")">
+                + Thêm sản phẩm
+            </a>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div style="background:#fff; padding:30px; border-radius:12px; text-align:center;">
+                <h3>Chưa có sản phẩm nào</h3>
+                <p>Hãy thêm sản phẩm đầu tiên.</p>
+            </div>
+        }
+        else
+        {
+            <div class="product-grid">
+                @foreach (var item in Model)
+                {
+                    <div class="product-card">
+
+                        <img src="@Url.Content("~/Content/images/" + item.HinhAnh)"
+                             alt="@item.TenMenu_DV" />
+
+                        <div class="product-content">
+
+                            <h5>@item.TenMenu_DV</h5>
+
+                            <div class="price">
+                                @String.Format("{0:N0} VNĐ", item.DonGia)
+                            </div>
+
+                            @if (item.GiamGia != null && item.GiamGia > 0)
+                            {
+                                <div class="discount">
+                                    Giảm @item.GiamGia %
+                                </div>
+                            }
+
+                            <p>@item.MoTa</p>
+
+                            <div class="actions">
+
+                                <a href="@Url.Action("Edit", "Menu_DV", new { id = item.MaMenu_DV })"
+                                   class="btn-edit">Sửa</a>
+
+                                <a href="@Url.Action("Details", "Menu_DV", new { id = item.MaMenu_DV })"
+                                   class="btn-detail">Chi tiết</a>
+
+                                <a href="@Url.Action("Delete", "Menu_DV", new { id = item.MaMenu_DV })"
+                                   class="btn-delete">Xóa</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</div>

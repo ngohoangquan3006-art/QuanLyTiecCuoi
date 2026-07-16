@@ -1,0 +1,59 @@
+﻿@model QuanLyTiecCuoi.Models.Menu_DV
+
+<link href="@Url.Content("~/css_QuanLySanPham/StyleSheet1.css")" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+
+<div class="detail-box">
+    <h2>Chi tiết sản phẩm</h2>
+
+    <div style="text-align:center;">
+        <img src="@Url.Content("~/Content/images/" + Model.HinhAnh)"
+             alt="@Model.TenMenu_DV"
+             class="product-image" />
+    </div>
+
+    <dl class="dl-horizontal">
+        <dt>Mã sản phẩm</dt>
+        <dd>@Html.DisplayFor(model => model.MaMenu_DV)</dd>
+
+        <dt>Tên sản phẩm</dt>
+        <dd>@Html.DisplayFor(model => model.TenMenu_DV)</dd>
+
+        <dt>Mô tả</dt>
+        <dd>@Html.DisplayFor(model => model.MoTa)</dd>
+
+        <dt>Giá gốc</dt>
+        <dd>
+            <span style="color:#d10000; font-size:20px; font-weight:bold;">
+                @String.Format("{0:N0} VNĐ", Model.DonGia)
+            </span>
+        </dd>
+
+        <dt>Giảm giá</dt>
+        <dd>
+            <span style="color:#008000; font-weight:bold;">
+                @Html.DisplayFor(model => model.GiamGia) %
+            </span>
+        </dd>
+
+        <dt>Giá sau giảm</dt>
+        <dd>
+            @{
+                decimal giaSauGiam = Convert.ToDecimal(Model.DonGia) * (100 - Convert.ToDecimal(Model.GiamGia)) / 100;
+            }
+            <span style="color:#0d6efd; font-size:22px; font-weight:bold;">
+                @String.Format("{0:N0} VNĐ", giaSauGiam)
+            </span>
+        </dd>
+    </dl>
+
+    <div class="action-links" style="text-align:center; margin-top:30px;">
+        @Html.ActionLink("Sửa sản phẩm", "Edit", new { id = Model.MaMenu_DV }, new { @class = "btn-main" })
+
+        @Html.ActionLink("Quay lại danh sách", "Index", null, new { @class = "btn-main" })
+    </div>
+</div>

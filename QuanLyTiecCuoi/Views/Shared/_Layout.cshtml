@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - NINI STORE</title>
+
+    @Styles.Render("~/Content/css")
+
+    <!-- CSS riêng của dự án -->
+    <link href="@Url.Content("~/css_QuanLySanPham/StyleSheet1.css")" rel="stylesheet" />
+
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+
+    <!-- HEADER CHUNG -->
+    <header class="site-header">
+        <div class="header-container">
+            <div class="logo">
+                @Html.ActionLink("TIỆM THUÊ ĐỒ CƯỚI", "Index", "Home")
+            </div>
+
+            <nav class="main-menu">
+                <ul>
+                    <li>@Html.ActionLink("Trang chủ", "Index", "Home")</li>
+                    <li>@Html.ActionLink("Quản lý sản phẩm", "Index", "Menu_DV")</li>
+                    <li><a href="#">Váy cưới</a></li>
+                    <li><a href="#">Áo dài</a></li>
+                    <li><a href="#">Combo chụp hình</a></li>
+                    <li><a href="#">Liên hệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- NỘI DUNG TRANG -->
+    <div class="body-wrapper">
+        @RenderBody()
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p>&copy; @DateTime.Now.Year - NINI STORE | Tiệm thuê váy cưới cao cấp</p>
+    </footer>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

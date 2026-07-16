@@ -1,0 +1,535 @@
+﻿/* =========================================================
+   LAYOUT CHUNG
+========================================================= */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+}
+
+.site-header {
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 18px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    font-size: 42px;
+    font-weight: 900;
+    color: #c2185b;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.main-menu ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 35px;
+}
+
+.main-menu a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+    .main-menu a:hover {
+        color: #c2185b;
+    }
+
+.body-wrapper {
+    max-width: 1400px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+.site-footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+/* Ẩn navbar bootstrap mặc định */
+.navbar,
+.navbar-inverse,
+.navbar-fixed-top {
+    display: none !important;
+}
+
+/* =========================================================
+   BANNER
+========================================================= */
+.banner {
+    width: 100%;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+    .banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+/* =========================================================
+   BỐ CỤC CHÍNH
+========================================================= */
+.main {
+    display: flex;
+    gap: 30px;
+}
+
+/* =========================================================
+   SIDEBAR DANH MỤC
+========================================================= */
+.sidebar {
+    width: 250px;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    height: fit-content;
+}
+
+    .sidebar h4 {
+        color: #c2185b;
+        font-size: 28px;
+        margin-top: 0;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #f3c1d7;
+        padding-bottom: 10px;
+    }
+
+    .sidebar ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .sidebar li {
+        padding: 14px 0;
+        border-bottom: 1px solid #eee;
+    }
+
+    .sidebar a {
+        color: #333;
+        text-decoration: none;
+        font-size: 18px;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+        .sidebar a:hover {
+            color: #c2185b;
+            padding-left: 5px;
+        }
+
+/* =========================================================
+   NÚT THÊM SẢN PHẨM
+========================================================= */
+.create-btn {
+    display: inline-block;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    color: white !important;
+    padding: 12px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(37,99,235,0.3);
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+    .create-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(37,99,235,0.4);
+    }
+
+/* =========================================================
+   LƯỚI SẢN PHẨM - 3 BLOCK / HÀNG
+========================================================= */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* =========================================================
+   CARD SẢN PHẨM
+========================================================= */
+.product-card {
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .product-card img {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+    }
+
+.product-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-card h5 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #333;
+    font-weight: bold;
+}
+
+.price {
+    color: #e91e63;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.discount {
+    color: #2e7d32;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    color: #666;
+    line-height: 1.5;
+    flex: 1;
+}
+
+/* =========================================================
+   BUTTON SỬA / CHI TIẾT / XÓA
+========================================================= */
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.btn-edit,
+.btn-detail,
+.btn-delete {
+    flex: 1;
+    text-align: center;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none !important;
+    color: white !important;
+    font-weight: bold;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.btn-edit {
+    background: #2563eb;
+}
+
+    .btn-edit:hover {
+        background: #1d4ed8;
+    }
+
+.btn-detail {
+    background: #7c3aed;
+}
+
+    .btn-detail:hover {
+        background: #6d28d9;
+    }
+
+.btn-delete {
+    background: #dc2626;
+}
+
+    .btn-delete:hover {
+        background: #b91c1c;
+    }
+
+/* =========================================================
+   FORM CREATE / EDIT
+========================================================= */
+.form-container {
+    background: #fff;
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+    .form-container h2 {
+        color: #c2185b;
+        margin-top: 0;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.control-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+    .form-control:focus {
+        border-color: #c2185b;
+        outline: none;
+        box-shadow: 0 0 5px rgba(194,24,91,0.3);
+    }
+
+.btn-main {
+    background: #c2185b;
+    color: white !important;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .btn-main:hover {
+        background: #ad1457;
+    }
+
+/* =========================================================
+   DETAILS / DELETE
+========================================================= */
+.detail-container {
+    background: #fff;
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.detail-image {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.detail-title {
+    text-align: center;
+    color: #c2185b;
+    margin-bottom: 25px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 992px) {
+    .main {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .logo a {
+        font-size: 28px;
+    }
+
+    .main-menu ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+}
+/* ===== NÚT XÓA TRANG DELETE ===== */
+.btn-danger-custom {
+    background: #dc2626;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+    .btn-danger-custom:hover {
+        background: #b91c1c;
+    }
+
+/* ===== CHI TIẾT SẢN PHẨM KHÁCH HÀNG ===== */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.detail-image-large {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.product-name {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.price-original {
+    color: #dc2626;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.discount-rate {
+    color: #16a34a;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.price-final {
+    color: #2563eb;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.product-description h4 {
+    color: #c2185b;
+    margin-bottom: 10px;
+}
+
+.product-description p {
+    line-height: 1.8;
+    color: #555;
+}
+
+.detail-actions {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.btn-cart {
+    background: linear-gradient(135deg, #ff6b6b, #e91e63);
+    color: white !important;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+    .btn-cart:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(233,30,99,0.3);
+    }
+
+@media (max-width: 768px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+    }
+}
+/* ===== SIDEBAR LỌC GIÁ ===== */
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    border-bottom: 1px solid #eee;
+}
+
+    .sidebar li a {
+        display: block;
+        padding: 16px 12px;
+        color: #222;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+        .sidebar li a:hover {
+            background: #fff0f5;
+            color: #c2185b;
+            padding-left: 18px;
+        }
+
+.sidebar h4 {
+    color: #c2185b;
+    font-size: 22px;
+    margin-bottom: 15px;
+    line-height: 1.3;
+}

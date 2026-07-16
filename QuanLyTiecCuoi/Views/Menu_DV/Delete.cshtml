@@ -1,0 +1,54 @@
+﻿@model QuanLyTiecCuoi.Models.Menu_DV
+
+<link href="@Url.Content("~/css_QuanLySanPham/StyleSheet1.css")" rel="stylesheet" />
+
+@{
+    ViewBag.Title = "Xóa sản phẩm";
+}
+
+<div class="detail-container">
+    <h2 class="detail-title">Xóa sản phẩm</h2>
+
+    <div style="text-align:center;">
+        <img src="@Url.Content("~/Content/images/" + Model.HinhAnh)"
+             alt="@Model.TenMenu_DV"
+             class="detail-image" />
+    </div>
+
+    <h3 style="color:#dc2626; text-align:center; margin-bottom:30px;">
+        Bạn có chắc chắn muốn xóa sản phẩm này?
+    </h3>
+
+    <table class="table table-bordered">
+        <tr>
+            <th style="width:30%;">Tên sản phẩm</th>
+            <td>@Html.DisplayFor(model => model.TenMenu_DV)</td>
+        </tr>
+        <tr>
+            <th>Mô tả</th>
+            <td>@Html.DisplayFor(model => model.MoTa)</td>
+        </tr>
+        <tr>
+            <th>Đơn giá</th>
+            <td>@String.Format("{0:N0} VNĐ", Model.DonGia)</td>
+        </tr>
+        <tr>
+            <th>Giảm giá</th>
+            <td>@Html.DisplayFor(model => model.GiamGia) %</td>
+        </tr>
+    </table>
+
+    @using (Html.BeginForm("Delete", "Menu_DV", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" name="MaMenu_DV" value="@Model.MaMenu_DV" />
+
+        <div class="form-actions" style="text-align:center; margin-top:30px;">
+            <input type="submit" value="Xóa sản phẩm" class="btn-delete" />
+
+            @Html.ActionLink("Quay lại", "Index", "Menu_DV",
+                null, new { @class = "btn-detail" })
+        </div>
+    }
+</div>

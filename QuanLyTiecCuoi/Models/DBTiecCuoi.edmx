@@ -1,0 +1,321 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="QuanLytiecCuoiModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'QuanLytiecCuoi.dbo.ChiTietDatTiec' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="ChiTietDatTiec">
+          <Property Name="IDDatTiec" Type="varchar" MaxLength="10" />
+          <Property Name="MaMenu_DV" Type="varchar" MaxLength="10" />
+          <Property Name="SoLuong" Type="int" />
+          <Property Name="DonGia" Type="float" />
+          <Property Name="GiamGia" Type="float" />
+        </EntityType>-->
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'QuanLytiecCuoi.dbo.ChiTietThanhToan' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="ChiTietThanhToan">
+          <Property Name="IdThanhtoan" Type="varchar" MaxLength="10" />
+          <Property Name="MaMenu_DV" Type="varchar" MaxLength="10" />
+          <Property Name="Soluong" Type="int" />
+          <Property Name="Dongia" Type="float" />
+          <Property Name="Giamgia" Type="float" />
+        </EntityType>-->
+        <EntityType Name="DatTiec">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="NgayLap" Type="datetime" />
+          <Property Name="NgayThucHien" Type="datetime" />
+          <Property Name="TenNV" Type="nvarchar" MaxLength="50" />
+          <Property Name="TenKhach" Type="nvarchar" MaxLength="20" />
+          <Property Name="SĐT" Type="varchar" MaxLength="10" />
+          <Property Name="TongSL" Type="int" />
+          <Property Name="TongTien" Type="float" />
+          <Property Name="DatCoc" Type="float" />
+          <Property Name="ConLai" Type="float" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+          <Property Name="Loai" Type="varchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="Loai">
+          <Key>
+            <PropertyRef Name="MaLoai" />
+          </Key>
+          <Property Name="MaLoai" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenLoai" Type="nvarchar" MaxLength="100" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Menu_DV">
+          <Key>
+            <PropertyRef Name="MaMenu_DV" />
+          </Key>
+          <Property Name="MaMenu_DV" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="TenMenu_DV" Type="nvarchar" MaxLength="100" />
+          <Property Name="MoTa" Type="nvarchar" MaxLength="255" />
+          <Property Name="HinhAnh" Type="varchar" MaxLength="255" />
+          <Property Name="DonGia" Type="float" />
+          <Property Name="GiamGia" Type="float" />
+        </EntityType>
+        <EntityType Name="ThanhToan">
+          <Key>
+            <PropertyRef Name="IDThanhToan" />
+          </Key>
+          <Property Name="IDThanhToan" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="NgayTT" Type="datetime" />
+          <Property Name="IDDatTiec" Type="varchar" MaxLength="10" />
+          <Property Name="NgayThucHien" Type="datetime" />
+          <Property Name="TenNV" Type="nvarchar" MaxLength="50" />
+          <Property Name="TenKhach" Type="nvarchar" MaxLength="20" />
+          <Property Name="SĐT" Type="varchar" MaxLength="10" />
+          <Property Name="TongSL" Type="int" />
+          <Property Name="TongTien" Type="float" />
+          <Property Name="DaDatCoc" Type="float" />
+          <Property Name="ConLai" Type="float" />
+          <Property Name="GhiChu" Type="nvarchar" MaxLength="255" />
+          <Property Name="Tienphainopthem" Type="float" />
+          <Property Name="Tiengiamgia" Type="float" />
+          <Property Name="Tongtienkhachtra" Type="float" />
+        </EntityType>
+        <!--Errors Found During Generation:
+error 6004: The table 'QuanLytiecCuoi.dbo.ChiTietDatTiec' is referenced by a relationship, but cannot be found.
+        <Association Name="FK__ChiTietDa__GiamG__2A4B4B5E" />-->
+        <!--Errors Found During Generation:
+error 6004: The table 'QuanLytiecCuoi.dbo.ChiTietDatTiec' is referenced by a relationship, but cannot be found.
+        <Association Name="FK__ChiTietDa__MaMen__2B3F6F97" />-->
+        <!--Errors Found During Generation:
+error 6004: The table 'QuanLytiecCuoi.dbo.ChiTietThanhToan' is referenced by a relationship, but cannot be found.
+        <Association Name="FK__ChiTietTh__MaMen__300424B4" />-->
+        <Association Name="FK__DatTiec__Loai__286302EC">
+          <End Role="Loai" Type="Self.Loai" Multiplicity="0..1" />
+          <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Loai">
+              <PropertyRef Name="MaLoai" />
+            </Principal>
+            <Dependent Role="DatTiec">
+              <PropertyRef Name="Loai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhToan__IDDat__2E1BDC42">
+          <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="0..1" />
+          <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatTiec">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ThanhToan">
+              <PropertyRef Name="IDDatTiec" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QuanLytiecCuoiModelStoreContainer">
+          <EntitySet Name="DatTiec" EntityType="Self.DatTiec" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Loai" EntityType="Self.Loai" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Menu_DV" EntityType="Self.Menu_DV" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThanhToan" EntityType="Self.ThanhToan" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__DatTiec__Loai__286302EC" Association="Self.FK__DatTiec__Loai__286302EC">
+            <End Role="Loai" EntitySet="Loai" />
+            <End Role="DatTiec" EntitySet="DatTiec" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhToan__IDDat__2E1BDC42" Association="Self.FK__ThanhToan__IDDat__2E1BDC42">
+            <End Role="DatTiec" EntitySet="DatTiec" />
+            <End Role="ThanhToan" EntitySet="ThanhToan" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="QuanLytiecCuoiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="DatTiec">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NgayLap" Type="DateTime" Precision="3" />
+          <Property Name="NgayThucHien" Type="DateTime" Precision="3" />
+          <Property Name="TenNV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TenKhach" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="SĐT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TongSL" Type="Int32" />
+          <Property Name="TongTien" Type="Double" />
+          <Property Name="DatCoc" Type="Double" />
+          <Property Name="ConLai" Type="Double" />
+          <Property Name="GhiChu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Loai" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Loai1" Relationship="Self.FK__DatTiec__Loai__286302EC" FromRole="DatTiec" ToRole="Loai" />
+          <NavigationProperty Name="ThanhToans" Relationship="Self.FK__ThanhToan__IDDat__2E1BDC42" FromRole="DatTiec" ToRole="ThanhToan" />
+        </EntityType>
+        <EntityType Name="Loai">
+          <Key>
+            <PropertyRef Name="MaLoai" />
+          </Key>
+          <Property Name="MaLoai" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenLoai" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="DatTiecs" Relationship="Self.FK__DatTiec__Loai__286302EC" FromRole="Loai" ToRole="DatTiec" />
+        </EntityType>
+        <EntityType Name="Menu_DV">
+          <Key>
+            <PropertyRef Name="MaMenu_DV" />
+          </Key>
+          <Property Name="MaMenu_DV" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="TenMenu_DV" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="MoTa" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="HinhAnh" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="DonGia" Type="Double" />
+          <Property Name="GiamGia" Type="Double" />
+        </EntityType>
+        <EntityType Name="ThanhToan">
+          <Key>
+            <PropertyRef Name="IDThanhToan" />
+          </Key>
+          <Property Name="IDThanhToan" Type="String" MaxLength="10" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NgayTT" Type="DateTime" Precision="3" />
+          <Property Name="IDDatTiec" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="NgayThucHien" Type="DateTime" Precision="3" />
+          <Property Name="TenNV" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TenKhach" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="SĐT" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="TongSL" Type="Int32" />
+          <Property Name="TongTien" Type="Double" />
+          <Property Name="DaDatCoc" Type="Double" />
+          <Property Name="ConLai" Type="Double" />
+          <Property Name="GhiChu" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Tienphainopthem" Type="Double" />
+          <Property Name="Tiengiamgia" Type="Double" />
+          <Property Name="Tongtienkhachtra" Type="Double" />
+          <NavigationProperty Name="DatTiec" Relationship="Self.FK__ThanhToan__IDDat__2E1BDC42" FromRole="ThanhToan" ToRole="DatTiec" />
+        </EntityType>
+        <Association Name="FK__DatTiec__Loai__286302EC">
+          <End Role="Loai" Type="Self.Loai" Multiplicity="0..1" />
+          <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Loai">
+              <PropertyRef Name="MaLoai" />
+            </Principal>
+            <Dependent Role="DatTiec">
+              <PropertyRef Name="Loai" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ThanhToan__IDDat__2E1BDC42">
+          <End Role="DatTiec" Type="Self.DatTiec" Multiplicity="0..1" />
+          <End Role="ThanhToan" Type="Self.ThanhToan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DatTiec">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ThanhToan">
+              <PropertyRef Name="IDDatTiec" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="QuanLytiecCuoiEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="DatTiecs" EntityType="Self.DatTiec" />
+          <EntitySet Name="Loais" EntityType="Self.Loai" />
+          <EntitySet Name="Menu_DV" EntityType="Self.Menu_DV" />
+          <EntitySet Name="ThanhToans" EntityType="Self.ThanhToan" />
+          <AssociationSet Name="FK__DatTiec__Loai__286302EC" Association="Self.FK__DatTiec__Loai__286302EC">
+            <End Role="Loai" EntitySet="Loais" />
+            <End Role="DatTiec" EntitySet="DatTiecs" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ThanhToan__IDDat__2E1BDC42" Association="Self.FK__ThanhToan__IDDat__2E1BDC42">
+            <End Role="DatTiec" EntitySet="DatTiecs" />
+            <End Role="ThanhToan" EntitySet="ThanhToans" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="QuanLytiecCuoiModelStoreContainer" CdmEntityContainer="QuanLytiecCuoiEntities">
+          <EntitySetMapping Name="DatTiecs">
+            <EntityTypeMapping TypeName="QuanLytiecCuoiModel.DatTiec">
+              <MappingFragment StoreEntitySet="DatTiec">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="NgayLap" ColumnName="NgayLap" />
+                <ScalarProperty Name="NgayThucHien" ColumnName="NgayThucHien" />
+                <ScalarProperty Name="TenNV" ColumnName="TenNV" />
+                <ScalarProperty Name="TenKhach" ColumnName="TenKhach" />
+                <ScalarProperty Name="SĐT" ColumnName="SĐT" />
+                <ScalarProperty Name="TongSL" ColumnName="TongSL" />
+                <ScalarProperty Name="TongTien" ColumnName="TongTien" />
+                <ScalarProperty Name="DatCoc" ColumnName="DatCoc" />
+                <ScalarProperty Name="ConLai" ColumnName="ConLai" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+                <ScalarProperty Name="Loai" ColumnName="Loai" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Loais">
+            <EntityTypeMapping TypeName="QuanLytiecCuoiModel.Loai">
+              <MappingFragment StoreEntitySet="Loai">
+                <ScalarProperty Name="MaLoai" ColumnName="MaLoai" />
+                <ScalarProperty Name="TenLoai" ColumnName="TenLoai" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Menu_DV">
+            <EntityTypeMapping TypeName="QuanLytiecCuoiModel.Menu_DV">
+              <MappingFragment StoreEntitySet="Menu_DV">
+                <ScalarProperty Name="MaMenu_DV" ColumnName="MaMenu_DV" />
+                <ScalarProperty Name="TenMenu_DV" ColumnName="TenMenu_DV" />
+                <ScalarProperty Name="MoTa" ColumnName="MoTa" />
+                <ScalarProperty Name="HinhAnh" ColumnName="HinhAnh" />
+                <ScalarProperty Name="DonGia" ColumnName="DonGia" />
+                <ScalarProperty Name="GiamGia" ColumnName="GiamGia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThanhToans">
+            <EntityTypeMapping TypeName="QuanLytiecCuoiModel.ThanhToan">
+              <MappingFragment StoreEntitySet="ThanhToan">
+                <ScalarProperty Name="IDThanhToan" ColumnName="IDThanhToan" />
+                <ScalarProperty Name="NgayTT" ColumnName="NgayTT" />
+                <ScalarProperty Name="IDDatTiec" ColumnName="IDDatTiec" />
+                <ScalarProperty Name="NgayThucHien" ColumnName="NgayThucHien" />
+                <ScalarProperty Name="TenNV" ColumnName="TenNV" />
+                <ScalarProperty Name="TenKhach" ColumnName="TenKhach" />
+                <ScalarProperty Name="SĐT" ColumnName="SĐT" />
+                <ScalarProperty Name="TongSL" ColumnName="TongSL" />
+                <ScalarProperty Name="TongTien" ColumnName="TongTien" />
+                <ScalarProperty Name="DaDatCoc" ColumnName="DaDatCoc" />
+                <ScalarProperty Name="ConLai" ColumnName="ConLai" />
+                <ScalarProperty Name="GhiChu" ColumnName="GhiChu" />
+                <ScalarProperty Name="Tienphainopthem" ColumnName="Tienphainopthem" />
+                <ScalarProperty Name="Tiengiamgia" ColumnName="Tiengiamgia" />
+                <ScalarProperty Name="Tongtienkhachtra" ColumnName="Tongtienkhachtra" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

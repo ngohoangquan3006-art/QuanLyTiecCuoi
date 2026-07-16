@@ -1,0 +1,79 @@
+﻿@model QuanLyTiecCuoi.Models.Menu_DV
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Chi tiết sản phẩm";
+
+    // Chuyển sang kiểu double để tránh lỗi CS0266
+    double giaGoc = Convert.ToDouble(Model.DonGia ?? 0);
+    double giamGia = Convert.ToDouble(Model.GiamGia ?? 0);
+    double giaSauGiam = giaGoc - (giaGoc * giamGia / 100);
+}
+
+<link href="@Url.Content("~/css_QuanLySanPham/StyleSheet1.css")" rel="stylesheet" />
+
+<div class="detail-container">
+
+    <h2 class="detail-title">Chi tiết sản phẩm</h2>
+
+    <div class="detail-layout">
+
+        <!-- ẢNH SẢN PHẨM -->
+        <div class="detail-image-box">
+            <img src="@Url.Content("~/Content/images/" + Model.HinhAnh)"
+                 alt="@Model.TenMenu_DV"
+                 class="detail-image-large" />
+        </div>
+
+        <!-- THÔNG TIN SẢN PHẨM -->
+        <div class="detail-info">
+
+            <h3 class="product-name">@Model.TenMenu_DV</h3>
+
+            <div class="price-original">
+                Giá gốc: @String.Format("{0:N0} VNĐ", giaGoc)
+            </div>
+
+            @if (giamGia > 0)
+            {
+                <div class="discount-rate">
+                    Giảm giá: @giamGia %
+                </div>
+
+                <div class="price-final">
+                    Giá sau giảm: @String.Format("{0:N0} VNĐ", giaSauGiam)
+                </div>
+            }
+            else
+            {
+                <div class="price-final">
+                    Giá bán: @String.Format("{0:N0} VNĐ", giaGoc)
+                </div>
+            }
+
+            <div class="product-description">
+                <h4>Mô tả sản phẩm</h4>
+
+                @if (!String.IsNullOrEmpty(Model.MoTa))
+                {
+                    <p>@Model.MoTa</p>
+                }
+                else
+                {
+                    <p>Sản phẩm chưa có mô tả.</p>
+                }
+            </div>
+
+            <!-- NÚT HÀNH ĐỘNG -->
+            <div class="detail-actions">
+
+                <a href="#" class="btn-cart">
+                    <i class="fa fa-shopping-cart"></i> Thêm vào giỏ hàng
+                </a>
+
+                @Html.ActionLink("Quay lại", "Index", "Home",
+                    null, new { @class = "btn-main" })
+            </div>
+        </div>
+    </div>
+</div>
