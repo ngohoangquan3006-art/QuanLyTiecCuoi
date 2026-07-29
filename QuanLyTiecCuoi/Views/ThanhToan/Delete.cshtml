@@ -1,0 +1,80 @@
+@model QuanLyTiecCuoi.Models.ThanhToan
+
+@{
+    ViewBag.Title = "Xóa thanh toán";
+}
+
+<link href="@Url.Content("~/Content/ThanhToan.css")" rel="stylesheet" />
+
+<div class="tt-page">
+    <div class="tt-form-card tt-delete-card">
+        <div class="tt-delete-icon">!</div>
+
+        <div class="tt-form-header">
+            <h2>Xác nhận xóa</h2>
+            <p>
+                Cậu có chắc muốn xóa hóa đơn
+                <strong>@Model.IDThanhToan</strong> không?
+            </p>
+        </div>
+
+        @Html.ValidationSummary(
+            true,
+            "",
+            new { @class = "tt-validation-summary" }
+        )
+
+        <div class="tt-delete-info">
+            <div>
+                <span>Khách hàng</span>
+                <strong>@Model.TenKhach</strong>
+            </div>
+
+            <div>
+                <span>Số điện thoại</span>
+                <strong>@Model.SĐT</strong>
+            </div>
+
+            <div>
+                <span>Tổng tiền</span>
+                <strong>
+                    @String.Format("{0:N0} VNĐ", Model.TongTien ?? 0)
+                </strong>
+            </div>
+
+            <div>
+                <span>Tổng tiền khách trả</span>
+                <strong>
+                    @String.Format(
+                        "{0:N0} VNĐ",
+                        Model.Tongtienkhachtra ?? 0
+                    )
+                </strong>
+            </div>
+        </div>
+
+        @using (Html.BeginForm(
+            "Delete",
+            "ThanhToan",
+            FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <input type="hidden"
+                   name="id"
+                   value="@Model.IDThanhToan" />
+
+            <div class="tt-form-actions">
+                <button type="submit"
+                        class="tt-btn tt-btn-delete">
+                    Xác nhận xóa
+                </button>
+
+                <a href="@Url.Action("Index", "ThanhToan")"
+                   class="tt-btn tt-btn-secondary">
+                    Hủy
+                </a>
+            </div>
+        }
+    </div>
+</div>

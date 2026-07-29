@@ -1,0 +1,115 @@
+@model IEnumerable<QuanLyTiecCuoi.Models.ThanhToan>
+
+@{
+    ViewBag.Title = "Quản lý thanh toán";
+}
+
+<link href="@Url.Content("~/Content/ThanhToan.css")" rel="stylesheet" />
+
+<div class="tt-page">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="tt-alert-success">
+            @TempData["SuccessMessage"]
+        </div>
+    }
+
+    <div class="tt-header">
+        <div>
+            <h2>Quản lý thanh toán</h2>
+            <p>Danh sách hóa đơn và thông tin thanh toán tiệc cưới</p>
+        </div>
+
+        <a href="@Url.Action("Create", "ThanhToan")"
+           class="tt-btn tt-btn-primary">
+            + Thêm thanh toán
+        </a>
+    </div>
+
+    <div class="tt-table-wrapper">
+        <table class="tt-table">
+            <thead>
+                <tr>
+                    <th>Mã thanh toán</th>
+                    <th>Ngày thanh toán</th>
+                    <th>Mã đặt tiệc</th>
+                    <th>Khách hàng</th>
+                    <th>Số điện thoại</th>
+                    <th>Tổng tiền</th>
+                    <th>Đã đặt cọc</th>
+                    <th>Còn lại</th>
+                    <th>Khách trả</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>
+                            <strong>@item.IDThanhToan</strong>
+                        </td>
+
+                        <td>
+                            @(item.NgayTT.HasValue
+                                ? item.NgayTT.Value.ToString("dd/MM/yyyy")
+                                : "")
+                        </td>
+
+                        <td>@item.IDDatTiec</td>
+                        <td>@item.TenKhach</td>
+                        <td>@item.SĐT</td>
+
+                        <td class="tt-money">
+                            @String.Format("{0:N0} VNĐ", item.TongTien ?? 0)
+                        </td>
+
+                        <td class="tt-money">
+                            @String.Format("{0:N0} VNĐ", item.DaDatCoc ?? 0)
+                        </td>
+
+                        <td class="tt-money">
+                            @String.Format("{0:N0} VNĐ", item.ConLai ?? 0)
+                        </td>
+
+                        <td class="tt-money">
+                            @String.Format("{0:N0} VNĐ", item.Tongtienkhachtra ?? 0)
+                        </td>
+
+                        <td>
+                            <div class="tt-actions">
+                                <a href="@Url.Action(
+                                             "Details",
+                                             "ThanhToan",
+                                             new { id = item.IDThanhToan }
+                                         )"
+                                   class="tt-btn tt-btn-detail">
+                                    Chi tiết
+                                </a>
+
+                                <a href="@Url.Action(
+                                             "Edit",
+                                             "ThanhToan",
+                                             new { id = item.IDThanhToan }
+                                         )"
+                                   class="tt-btn tt-btn-edit">
+                                    Sửa
+                                </a>
+
+                                <a href="@Url.Action(
+                                             "Delete",
+                                             "ThanhToan",
+                                             new { id = item.IDThanhToan }
+                                         )"
+                                   class="tt-btn tt-btn-delete">
+                                    Xóa
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

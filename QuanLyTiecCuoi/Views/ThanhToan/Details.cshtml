@@ -1,0 +1,133 @@
+@model QuanLyTiecCuoi.Models.ThanhToan
+
+@{
+    ViewBag.Title = "Chi tiết thanh toán";
+}
+
+<link href="@Url.Content("~/Content/ThanhToan.css")" rel="stylesheet" />
+
+<div class="tt-page">
+    <div class="tt-form-card">
+        <div class="tt-form-header">
+            <h2>Chi tiết thanh toán</h2>
+            <p>Thông tin hóa đơn @Model.IDThanhToan</p>
+        </div>
+
+        <div class="tt-detail-grid">
+            <div class="tt-detail-item">
+                <span>Mã thanh toán</span>
+                <strong>@Model.IDThanhToan</strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Ngày thanh toán</span>
+                <strong>
+                    @(Model.NgayTT.HasValue
+                        ? Model.NgayTT.Value.ToString("dd/MM/yyyy")
+                        : "Chưa cập nhật")
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Mã đặt tiệc</span>
+                <strong>@Model.IDDatTiec</strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Ngày thực hiện</span>
+                <strong>
+                    @(Model.NgayThucHien.HasValue
+                        ? Model.NgayThucHien.Value.ToString("dd/MM/yyyy")
+                        : "Chưa cập nhật")
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Nhân viên</span>
+                <strong>@Model.TenNV</strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Khách hàng</span>
+                <strong>@Model.TenKhach</strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Số điện thoại</span>
+                <strong>@Model.SĐT</strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Tổng số lượng</span>
+                <strong>@(Model.TongSL ?? 0)</strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Tổng tiền</span>
+                <strong class="tt-money">
+                    @String.Format("{0:N0} VNĐ", Model.TongTien ?? 0)
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Đã đặt cọc</span>
+                <strong class="tt-money">
+                    @String.Format("{0:N0} VNĐ", Model.DaDatCoc ?? 0)
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Còn lại</span>
+                <strong class="tt-money">
+                    @String.Format("{0:N0} VNĐ", Model.ConLai ?? 0)
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Tiền phải nộp thêm</span>
+                <strong class="tt-money">
+                    @String.Format("{0:N0} VNĐ", Model.Tienphainopthem ?? 0)
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Tiền giảm giá</span>
+                <strong class="tt-money">
+                    @String.Format("{0:N0} VNĐ", Model.Tiengiamgia ?? 0)
+                </strong>
+            </div>
+
+            <div class="tt-detail-item">
+                <span>Tổng tiền khách trả</span>
+                <strong class="tt-money">
+                    @String.Format("{0:N0} VNĐ", Model.Tongtienkhachtra ?? 0)
+                </strong>
+            </div>
+
+            <div class="tt-detail-item tt-detail-full">
+                <span>Ghi chú</span>
+                <strong>
+                    @(string.IsNullOrWhiteSpace(Model.GhiChu)
+                        ? "Không có ghi chú"
+                        : Model.GhiChu)
+                </strong>
+            </div>
+        </div>
+
+        <div class="tt-form-actions">
+            <a href="@Url.Action(
+                         "Edit",
+                         "ThanhToan",
+                         new { id = Model.IDThanhToan }
+                     )"
+               class="tt-btn tt-btn-edit">
+                Sửa thông tin
+            </a>
+
+            <a href="@Url.Action("Index", "ThanhToan")"
+               class="tt-btn tt-btn-secondary">
+                Quay lại
+            </a>
+        </div>
+    </div>
+</div>

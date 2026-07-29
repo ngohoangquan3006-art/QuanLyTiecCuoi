@@ -130,6 +130,7 @@
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\Menu_DVController.cs" />
+    <Compile Include="Controllers\ThanhToanController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
@@ -229,6 +230,13 @@
     <Content Include="Views\Menu_DV\Details.cshtml" />
     <Content Include="Views\Menu_DV\Edit.cshtml" />
     <Content Include="Views\Menu_DV\Index.cshtml" />
+    <Content Include="Content\ThanhToan.css" />
+    <Content Include="Views\ThanhToan\_FormFields.cshtml" />
+    <Content Include="Views\ThanhToan\Index.cshtml" />
+    <Content Include="Views\ThanhToan\Create.cshtml" />
+    <Content Include="Views\ThanhToan\Edit.cshtml" />
+    <Content Include="Views\ThanhToan\Details.cshtml" />
+    <Content Include="Views\ThanhToan\Delete.cshtml" />
     <Content Include="Views\Home\ProductDetail.cshtml" />
   </ItemGroup>
   <ItemGroup>

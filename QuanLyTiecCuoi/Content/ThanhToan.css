@@ -1,0 +1,308 @@
+.tt-page {
+    width: 100%;
+    padding: 30px 15px;
+    box-sizing: border-box;
+    color: #333;
+}
+
+.tt-header,
+.tt-form-card {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tt-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.tt-header h2,
+.tt-form-header h2 {
+    margin: 0 0 8px;
+    color: #c2185b;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.tt-header p,
+.tt-form-header p {
+    margin: 0;
+    color: #777;
+}
+
+.tt-alert-success {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    padding: 14px 18px;
+    border: 1px solid #b7e1c1;
+    border-radius: 8px;
+    background: #eaf8ed;
+    color: #237a3b;
+}
+
+.tt-table-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow-x: auto;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.tt-table {
+    width: 100%;
+    min-width: 1150px;
+    border-collapse: collapse;
+}
+
+.tt-table th {
+    padding: 16px 14px;
+    background: #c2185b;
+    color: #fff;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.tt-table td {
+    padding: 14px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+}
+
+.tt-table tbody tr:hover {
+    background: #fff7fa;
+}
+
+.tt-money {
+    color: #c2185b;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.tt-actions {
+    display: flex;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.tt-btn {
+    display: inline-block;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.tt-btn:hover {
+    opacity: 0.85;
+    text-decoration: none;
+}
+
+.tt-btn-primary {
+    background: #c2185b;
+    color: #fff;
+}
+
+.tt-btn-secondary {
+    background: #6c757d;
+    color: #fff;
+}
+
+.tt-btn-detail {
+    background: #168aad;
+    color: #fff;
+}
+
+.tt-btn-edit {
+    background: #f0a202;
+    color: #fff;
+}
+
+.tt-btn-delete {
+    background: #d62828;
+    color: #fff;
+}
+
+.tt-form-card {
+    padding: 30px;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.09);
+}
+
+.tt-form-header {
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid #eee;
+}
+
+.tt-form-grid,
+.tt-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.tt-field {
+    margin-bottom: 20px;
+}
+
+.tt-field-full,
+.tt-detail-full {
+    grid-column: 1 / -1;
+}
+
+.tt-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #444;
+    font-weight: 600;
+}
+
+.tt-input {
+    width: 100%;
+    height: 43px;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    border: 1px solid #d8d8d8;
+    border-radius: 7px;
+    background: #fff;
+    outline: none;
+}
+
+.tt-input:focus {
+    border-color: #c2185b;
+    box-shadow: 0 0 0 3px rgba(194, 24, 91, 0.1);
+}
+
+.tt-input[readonly] {
+    background: #f2f2f2;
+}
+
+.tt-textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.tt-error {
+    display: block;
+    margin-top: 5px;
+    color: #d62828;
+    font-size: 13px;
+}
+
+.tt-validation-summary {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    border-radius: 7px;
+    background: #ffe9e9;
+    color: #b00020;
+}
+
+.tt-validation-summary ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.tt-form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.tt-detail-item {
+    padding: 17px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    background: #fafafa;
+}
+
+.tt-detail-item span,
+.tt-delete-info span {
+    display: block;
+    margin-bottom: 6px;
+    color: #777;
+    font-size: 13px;
+}
+
+.tt-detail-item strong,
+.tt-delete-info strong {
+    display: block;
+    font-size: 16px;
+}
+
+.tt-delete-card {
+    max-width: 700px;
+    text-align: center;
+}
+
+.tt-delete-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #d62828;
+    color: #fff;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 62px;
+}
+
+.tt-delete-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 24px;
+    text-align: left;
+}
+
+.tt-delete-info div {
+    padding: 15px;
+    border-radius: 8px;
+    background: #f7f7f7;
+}
+
+.tt-delete-card .tt-form-actions {
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    .tt-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .tt-form-grid,
+    .tt-detail-grid,
+    .tt-delete-info {
+        grid-template-columns: 1fr;
+    }
+
+    .tt-field-full,
+    .tt-detail-full {
+        grid-column: auto;
+    }
+
+    .tt-form-card {
+        padding: 20px;
+    }
+
+    .tt-form-actions {
+        flex-direction: column;
+    }
+
+    .tt-btn {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

@@ -1,0 +1,201 @@
+@model QuanLyTiecCuoi.Models.ThanhToan
+
+<div class="tt-form-grid">
+    <div class="tt-field">
+        <label>Ngày thanh toán</label>
+        @Html.TextBoxFor(
+            model => model.NgayTT,
+            "{0:yyyy-MM-dd}",
+            new { @class = "tt-input", type = "date" }
+        )
+        @Html.ValidationMessageFor(model => model.NgayTT, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Mã đặt tiệc</label>
+        @Html.TextBoxFor(
+            model => model.IDDatTiec,
+            new
+            {
+                @class = "tt-input",
+                placeholder = "Ví dụ: DT001"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.IDDatTiec, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Ngày thực hiện</label>
+        @Html.TextBoxFor(
+            model => model.NgayThucHien,
+            "{0:yyyy-MM-dd}",
+            new { @class = "tt-input", type = "date" }
+        )
+        @Html.ValidationMessageFor(model => model.NgayThucHien, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tên nhân viên</label>
+        @Html.TextBoxFor(
+            model => model.TenNV,
+            new
+            {
+                @class = "tt-input",
+                placeholder = "Nhập tên nhân viên"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.TenNV, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tên khách hàng</label>
+        @Html.TextBoxFor(
+            model => model.TenKhach,
+            new
+            {
+                @class = "tt-input",
+                placeholder = "Nhập tên khách hàng"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.TenKhach, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Số điện thoại</label>
+        @Html.TextBoxFor(
+            model => model.SĐT,
+            new
+            {
+                @class = "tt-input",
+                type = "tel",
+                placeholder = "Nhập số điện thoại"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.SĐT, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tổng số lượng</label>
+        @Html.TextBoxFor(
+            model => model.TongSL,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.TongSL, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tổng tiền</label>
+        @Html.TextBoxFor(
+            model => model.TongTien,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                step = "0.01",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.TongTien, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Đã đặt cọc</label>
+        @Html.TextBoxFor(
+            model => model.DaDatCoc,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                step = "0.01",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.DaDatCoc, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Còn lại</label>
+        @Html.TextBoxFor(
+            model => model.ConLai,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                step = "0.01",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.ConLai, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tiền phải nộp thêm</label>
+        @Html.TextBoxFor(
+            model => model.Tienphainopthem,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                step = "0.01",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.Tienphainopthem, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tiền giảm giá</label>
+        @Html.TextBoxFor(
+            model => model.Tiengiamgia,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                step = "0.01",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.Tiengiamgia, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field">
+        <label>Tổng tiền khách trả</label>
+        @Html.TextBoxFor(
+            model => model.Tongtienkhachtra,
+            new
+            {
+                @class = "tt-input",
+                type = "number",
+                min = "0",
+                step = "0.01",
+                placeholder = "0"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.Tongtienkhachtra, "", new { @class = "tt-error" })
+    </div>
+
+    <div class="tt-field tt-field-full">
+        <label>Ghi chú</label>
+        @Html.TextAreaFor(
+            model => model.GhiChu,
+            new
+            {
+                @class = "tt-input tt-textarea",
+                rows = "4",
+                placeholder = "Nhập ghi chú"
+            }
+        )
+        @Html.ValidationMessageFor(model => model.GhiChu, "", new { @class = "tt-error" })
+    </div>
+</div>
